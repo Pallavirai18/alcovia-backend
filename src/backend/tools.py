@@ -11,10 +11,6 @@ from backend.permissions import (
 )
 
 
-# --------------------------------------------------
-# COMMON ERROR RESPONSE
-# --------------------------------------------------
-
 def error_response(code, message):
     return {
         "ok": False,
@@ -24,10 +20,6 @@ def error_response(code, message):
         }
     }
 
-
-# --------------------------------------------------
-# 1. LIST STUDENTS
-# --------------------------------------------------
 
 def list_students(caller_id, role, data, name=None):
 
@@ -59,10 +51,6 @@ def list_students(caller_id, role, data, name=None):
     }
 
 
-# --------------------------------------------------
-# 2. GET ROADMAP
-# --------------------------------------------------
-
 def get_roadmap(caller_id, role, student_id, data):
 
     if not validate_caller(caller_id, role, data):
@@ -86,10 +74,6 @@ def get_roadmap(caller_id, role, student_id, data):
 
     return error_response("not_found", "Roadmap not found")
 
-
-# --------------------------------------------------
-# 3. LIST SESSIONS
-# --------------------------------------------------
 
 def list_sessions(caller_id, role, student_id, data, status=None):
 
@@ -119,7 +103,6 @@ def list_sessions(caller_id, role, student_id, data, status=None):
         if session["student_id"] != student_id:
             continue
 
-        # Do not include cancelled sessions
         if session["status"] == "cancelled":
             continue
 
@@ -152,10 +135,6 @@ def list_sessions(caller_id, role, student_id, data, status=None):
     }
 
 
-# --------------------------------------------------
-# HELPER: PARSE PROGRESS DATE
-# --------------------------------------------------
-
 def parse_progress_date(value):
 
     try:
@@ -164,10 +143,6 @@ def parse_progress_date(value):
     except ValueError:
         return datetime.strptime(value, "%d/%m/%Y").date()
 
-
-# --------------------------------------------------
-# 4. GET PROGRESS
-# --------------------------------------------------
 
 def get_progress(
     caller_id,
@@ -242,10 +217,6 @@ def get_progress(
         "data": progress
     }
 
-
-# --------------------------------------------------
-# 5. SEARCH FAQS
-# --------------------------------------------------
 
 def search_faqs(caller_id, role, query, data):
 
@@ -326,10 +297,6 @@ def search_faqs(caller_id, role, query, data):
     }
 
 
-# --------------------------------------------------
-# 6. RESCHEDULE SESSION
-# --------------------------------------------------
-
 def reschedule_session(
     caller_id,
     role,
@@ -403,10 +370,6 @@ def reschedule_session(
     }
 
 
-# --------------------------------------------------
-# 7. ESCALATE TO COACH
-# --------------------------------------------------
-
 def escalate_to_coach(
     caller_id,
     role,
@@ -478,10 +441,6 @@ def escalate_to_coach(
     }
 
 
-# --------------------------------------------------
-# 8. LOG FEEDBACK
-# --------------------------------------------------
-
 def log_feedback(
     caller_id,
     role,
@@ -528,10 +487,6 @@ def log_feedback(
         }
     }
 
-
-# --------------------------------------------------
-# TEST TOOL 8
-# --------------------------------------------------
 
 if __name__ == "__main__":
 
